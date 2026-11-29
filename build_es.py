@@ -70,7 +70,7 @@ PAGES = {
         "Llame o escriba al 303-500-4122 para hacer una cita con un Notary Public bilingüe en Denver. $10 por acto en lugares comunitarios. Solo con cita."),
     "privacy.html": ("0.2", "yearly",
         "Política de privacidad | Quintana Notary & Signing",
-        "Política de privacidad y cookies: qué datos recopilamos, cómo usamos Microsoft Clarity y sus derechos de privacidad en Colorado."),
+        "Política de privacidad y cookies: qué datos recopilo, cómo uso Microsoft Clarity y sus derechos de privacidad en Colorado."),
     "immigration-attorney-notary-aurora-ice.html": ("0.8", "monthly",
         "Notary Public para abogados en ICE de Aurora | Quintana",
         "Notary Public bilingüe para abogados de inmigración en ICE de Aurora. Autorizado con G-28 y carta. $150 por visita, todos los días de 8 a.m. a 9 p.m."),
