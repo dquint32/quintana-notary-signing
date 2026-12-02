@@ -90,6 +90,8 @@ ATTR_ES = {
     "Quintana Notary & Signing — home": "Quintana Notary & Signing — inicio",
     "David Quintana, bilingual Colorado Notary Public in Denver": "David Quintana, Notary Public bilingüe de Colorado en Denver",
     "David Quintana, Notary Public, in a navy button-up shirt": "David Quintana, Notary Public, con camisa azul marino",
+    "David Quintana, Notary Public, smiling, in glasses and a navy patterned shirt": "David Quintana, Notary Public, sonriendo, con lentes y camisa azul marino estampada",
+    "David Quintana, Notary Public, in glasses and a navy patterned shirt": "David Quintana, Notary Public, con lentes y camisa azul marino estampada",
     "David Quintana smiling, in a navy suit and bow tie": "David Quintana sonriendo, con traje azul marino y corbata de moño",
 }
 ATTR_RE = re.compile(r'\b(aria-label|alt|title|placeholder)="([^"]*)"')
