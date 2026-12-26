@@ -4086,3 +4086,31 @@ html[data-theme="dark"] body .lang-float.lang-float:focus-visible { outline-colo
   .rc-name { grid-column: 1 / -1; }
   .rc-amt { text-align: left; }
 }
+
+/* ===================== APOSTILLE COUNTRY LOOKUP (2026-12-25) ===================== */
+.countries-page .ctry-search { margin-bottom: 1.25rem; }
+.countries-page .ctry-label { display: block; font-weight: 700; color: var(--pc-title); margin-bottom: .5rem; }
+.countries-page .ctry-input {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem;
+    padding: .75rem 1rem; border-radius: 10px;
+    border: 2px solid var(--pc-border); background: var(--pc-surface); color: var(--pc-text);
+}
+.countries-page .ctry-input:focus { outline: none; border-color: var(--pc-feat-border); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc-feat-border) 25%, transparent); }
+.countries-page .ctry-result { margin: .75rem 0 0; min-height: 1.5em; color: var(--pc-text); line-height: 1.5; }
+.countries-page .ctry-result:empty { margin: 0; min-height: 0; }
+.countries-page .ctry-result.is-yes,
+.countries-page .ctry-result.is-no,
+.countries-page .ctry-result.is-soon,
+.countries-page .ctry-result.is-ask { padding: .75rem 1rem; border-radius: 10px; border-left: 4px solid var(--pc-border); background: var(--pc-surface-alt); }
+.countries-page .ctry-result.is-yes { border-left-color: var(--pc-comm-border); background: var(--pc-comm-surface); }
+.countries-page .ctry-result.is-no { border-left-color: var(--pc-law-border); background: var(--pc-law-bg); }
+.countries-page .ctry-result.is-soon,
+.countries-page .ctry-result.is-ask { border-left-color: var(--pc-notice-border); background: var(--pc-notice-surface); }
+.countries-page .ctry-result a { color: var(--pc-link); }
+.countries-page .ctry-details summary { cursor: pointer; font-weight: 700; color: var(--pc-title); }
+.countries-page .ctry-details[open] summary { margin-bottom: .75rem; }
+.countries-page .ctry-list { list-style: none; margin: 0 0 .75rem; padding: 0; columns: 2 10rem; column-gap: 1.25rem; color: var(--pc-text); }
+.countries-page .ctry-list li { break-inside: avoid; padding: .15rem 0; }
+.countries-page .ctry-list--tight { columns: 2 9rem; font-weight: 600; }
+.countries-page .ctry-sources { margin-top: 1rem; }
+.countries-page .pc-grid + .pc--notice { margin-top: 1rem; }

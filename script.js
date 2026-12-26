@@ -1134,3 +1134,83 @@ document.addEventListener('DOMContentLoaded', function () {
     new MutationObserver(function () { setPlaceholder(); render(); if (!list.hidden) showList(sugs); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
     setPlaceholder();
 });
+
+/* ===================== APOSTILLE COUNTRY LOOKUP (apostille-countries.html) =====================
+   Data: <script type="application/json" id="country-data"> on the page (from the HCCH status table).
+   s: 'h' = Hague Convention (apostille), 'l' = not a party (legalization), 'u' = unclear, ask.
+   d: date the Convention entered into force for that country (YYYY-MM-DD); a future date means "not yet". */
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('country-search');
+    var out = document.getElementById('country-result');
+    var dataEl = document.getElementById('country-data');
+    if (!input || !out || !dataEl) return;
+    var rows = [];
+    try { rows = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    var es = function () { return document.documentElement.getAttribute('data-lang') === 'es'; };
+    var fold = function (s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+    rows.forEach(function (r) { r._k = [fold(r.en), fold(r.es)].concat(fold(r.k).split(' ').length ? [fold(r.k)] : []); });
+    var today = new Date().toISOString().slice(0, 10);
+    var fmtDate = function (iso) {
+        var p = iso.split('-');
+        var m = es() ? ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
+                     : ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        return es() ? (+p[2]) + ' de ' + m[+p[1] - 1] + ' de ' + p[0] : m[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+    };
+    var find = function (q) {
+        q = fold(q);
+        if (q.length < 2) return [];
+        var exact = [], starts = [], has = [];
+        rows.forEach(function (r) {
+            var hit = 0;
+            r._k.forEach(function (k) {
+                if (!k) return;
+                if (k === q) hit = Math.max(hit, 3);
+                else if (k.indexOf(q) === 0 || k.indexOf(' ' + q) > -1) hit = Math.max(hit, 2);
+                else if (q.length > 3 && k.indexOf(q) > -1) hit = Math.max(hit, 1);
+            });
+            if (hit === 3) exact.push(r); else if (hit === 2) starts.push(r); else if (hit === 1) has.push(r);
+        });
+        return exact.concat(starts, has);
+    };
+    var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+    var render = function () {
+        var q = input.value;
+        var list = find(q);
+        out.className = 'ctry-result';
+        if (!fold(q)) { out.innerHTML = ''; return; }
+        if (fold(q).length < 2) { out.innerHTML = ''; return; }
+        if (!list.length) {
+            out.classList.add('is-ask');
+            out.innerHTML = es() ? 'No encontré ese país. Escríbame el nombre por WhatsApp o al 303-500-4122 y lo reviso.'
+                                 : 'I didn&rsquo;t find that country. Text me its name on WhatsApp or at 303-500-4122 and I&rsquo;ll check.';
+            return;
+        }
+        var r = list[0], name = esc(es() ? r.es : r.en), msg;
+        if (r.s === 'h' && r.d && r.d > today) {
+            out.classList.add('is-soon');
+            msg = es() ? '<strong>' + name + '</strong> entra al Convenio de La Haya el ' + fmtDate(r.d) + '. Antes de esa fecha, el documento necesita <a href="#legalization">legalización</a>; a partir de ese día, basta con la <a href="#hague">apostilla</a>.'
+                       : '<strong>' + name + '</strong> joins the Hague Convention on ' + fmtDate(r.d) + '. Before then, documents need <a href="#legalization">legalization</a>; from that day on, an <a href="#hague">apostille</a> is enough.';
+        } else if (r.s === 'h') {
+            out.classList.add('is-yes');
+            msg = es() ? '&#10004; <strong>' + name + '</strong> acepta la apostilla. Es un solo paso en la Secretaría de Estado de Colorado. <a href="#hague">Cómo funciona</a> &middot; <a href="apostille.html#pricing">precios</a>'
+                       : '&#10004; <strong>' + name + '</strong> accepts the apostille. It&rsquo;s one step at the Colorado Secretary of State. <a href="#hague">How it works</a> &middot; <a href="apostille.html#pricing">prices</a>';
+        } else if (r.s === 'l') {
+            out.classList.add('is-no');
+            msg = es() ? '&#10008; <strong>' + name + '</strong> no forma parte del Convenio de La Haya. Su documento necesita autenticación y legalización en la embajada o el consulado. <a href="#legalization">Vea los pasos</a>'
+                       : '&#10008; <strong>' + name + '</strong> is not part of the Hague Convention. Your document needs authentication and legalization at the embassy or consulate. <a href="#legalization">See the steps</a>';
+        } else {
+            out.classList.add('is-ask');
+            msg = es() ? '<strong>' + name + '</strong>: la tabla oficial no lo deja claro. Escríbame y reviso qué necesita.'
+                       : '<strong>' + name + '</strong>: the official table doesn&rsquo;t make it clear. Text me and I&rsquo;ll check what it needs.';
+        }
+        if (list.length > 1 && fold(q) !== fold(r.en) && fold(q) !== fold(r.es)) {
+            var more = list.slice(1, 4).map(function (x) { return esc(es() ? x.es : x.en); }).join(', ');
+            msg += '<br><small>' + (es() ? '¿Buscaba otro? ' : 'Looking for another? ') + more + '</small>';
+        }
+        out.innerHTML = msg;
+    };
+    var setPlaceholder = function () { input.placeholder = es() ? 'Escriba un país: México, Cuba, España…' : 'Type a country: Mexico, Cuba, Spain…'; };
+    input.addEventListener('input', render);
+    new MutationObserver(function () { setPlaceholder(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+    setPlaceholder();
+});
