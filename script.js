@@ -1210,7 +1210,20 @@ document.addEventListener('DOMContentLoaded', function () {
         out.innerHTML = msg;
     };
     var setPlaceholder = function () { input.placeholder = es() ? 'Escriba un país: México, Cuba, España…' : 'Type a country: Mexico, Cuba, Spain…'; };
-    input.addEventListener('input', render);
+    // Shareable link: ?pais=cuba / ?country=cuba fills the search box (canonical stays the clean URL).
+    var syncUrl = function () {
+        try {
+            var q = fold(input.value), u = new URL(window.location.href);
+            u.searchParams.delete('pais'); u.searchParams.delete('country');
+            if (q.length >= 2 && find(q).length) u.searchParams.set(es() ? 'pais' : 'country', q);
+            history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+    };
+    input.addEventListener('input', function () { render(); syncUrl(); });
+    try {
+        var p = new URLSearchParams(window.location.search), pq = p.get('pais') || p.get('country') || p.get('q');
+        if (pq) { input.value = pq.slice(0, 60); render(); }
+    } catch (e) {}
     new MutationObserver(function () { setPlaceholder(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
     setPlaceholder();
 });

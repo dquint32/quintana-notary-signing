@@ -4113,4 +4113,9 @@ html[data-theme="dark"] body .lang-float.lang-float:focus-visible { outline-colo
 .countries-page .ctry-list li { break-inside: avoid; padding: .15rem 0; }
 .countries-page .ctry-list--tight { columns: 2 9rem; font-weight: 600; }
 .countries-page .ctry-sources { margin-top: 1rem; }
+.countries-page .ctry-sources .pc-title { margin: 0 0 .5rem; }
+.countries-page .ctry-law { margin: 0 0 .75rem; padding-left: 1.25rem; color: var(--pc-text); line-height: 1.55; }
+.countries-page .ctry-law li { margin: 0 0 .45rem; }
+.countries-page .ctry-law a { color: var(--pc-link); }
+.countries-page .ctry-asof { color: var(--pc-title); }
 .countries-page .pc-grid + .pc--notice { margin-top: 1rem; }
