@@ -82,6 +82,7 @@ PAGES = {
 # Screen-reader / tooltip text that is not split into -es/-en elements.
 # On es/ pages these exact attribute values are swapped for Spanish.
 ATTR_ES = {
+    "What he offers": "Lo que ofrece",
     "Toggle menu": "Abrir o cerrar el menú",
     "Switch to dark mode": "Cambiar a modo oscuro",
     "Light / dark": "Claro / oscuro",
